@@ -1,0 +1,419 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f5f3ec">
+<title>Dev Clinical Chart</title>
+<style>
+:root{--paper:#fbfaf5;--ink:#172b3a;--muted:#64747d;--teal:#137b78;--teal-light:#e2f1ee;--line:#d9ded8;--red:#b54843;--gold:#d7a858;--shadow:0 18px 55px #16314214}*{box-sizing:border-box}body{margin:0;background:#eef0eb;color:var(--ink);font-family:ui-sans-serif,system-ui,-apple-system,"Hiragino Kaku Gothic ProN","Yu Gothic",Meiryo,sans-serif;line-height:1.55}.page{max-width:1120px;margin:0 auto;padding:28px 22px 48px}.masthead{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:18px}.brand{display:flex;gap:12px;align-items:center}.eyebrow,.section-label{font-size:11px;letter-spacing:.16em;font-weight:800;color:var(--teal);text-transform:uppercase}.brand h1{font-size:18px;margin:0;letter-spacing:.04em}.header-tools{display:flex;flex-direction:column;align-items:flex-end;gap:9px}.edition{font-size:10px;color:var(--muted);text-align:right;letter-spacing:.08em}.language-switch{display:inline-flex;gap:2px;padding:3px;border:1px solid var(--line);border-radius:99px;background:#fff}.lang-btn{border:0;border-radius:99px;padding:4px 10px;background:transparent;color:var(--muted);font:inherit;font-size:10px;font-weight:800;cursor:pointer}.lang-btn.active{background:var(--teal);color:#fff}.lang-btn:focus-visible{outline:2px solid var(--gold);outline-offset:2px}.search-panel{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px 20px;box-shadow:0 5px 20px #18334208}.search-panel label{display:block;font-size:13px;font-weight:750;margin-bottom:9px}.input-row{display:flex;gap:9px}.input-wrap{flex:1;display:flex;align-items:center;border:1px solid #bdc9c5;border-radius:9px;padding:0 12px;min-width:0}.input-wrap span{color:var(--muted);font-weight:700}.input-wrap input{width:100%;border:0;outline:0;padding:12px 8px;font:inherit;color:var(--ink);min-width:0}.btn{border:0;border-radius:9px;padding:11px 16px;font:inherit;font-weight:750;cursor:pointer;transition:transform .15s,opacity .15s}.btn:hover{transform:translateY(-1px)}.btn:disabled{opacity:.55;cursor:wait;transform:none}.btn-primary{color:white;background:var(--teal)}.btn-secondary{color:var(--teal);background:var(--teal-light);border:1px solid #c1e0da}.helper{font-size:11px;color:var(--muted);margin:9px 0 0}.status{display:none;margin:12px 0 0;padding:10px 13px;border-radius:8px;font-size:13px}.status.show{display:block}.status.error{background:#fff0ee;color:#8e342f;border:1px solid #f0c8c3}.status.info{background:#edf7f5;color:#225f5c;border:1px solid #cee5df}.status.loading{background:#f4f6f3;color:#52646d;border:1px solid #dce2dd}.record{margin-top:20px;background:var(--paper);border:1px solid #d3d8ce;border-radius:5px;box-shadow:var(--shadow);padding:clamp(20px,4vw,38px);position:relative;overflow:hidden}.record:before{content:"";position:absolute;top:0;left:0;right:0;height:7px;background:linear-gradient(90deg,var(--teal) 0 25%,#d8b66b 25% 26%,var(--teal) 26% 100%)}.record-head{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:22px;align-items:center;border-bottom:1px solid var(--line);padding-bottom:22px}.record-title{font-size:12px;letter-spacing:.18em;color:var(--muted);font-weight:800;margin:0 0 13px}.identity{display:flex;align-items:center;gap:15px}.avatar{width:68px;height:68px;border-radius:50%;object-fit:cover;background:#e4ebe7;border:3px solid white;box-shadow:0 0 0 1px var(--line)}.avatar-fallback{display:grid;place-items:center;color:var(--teal);font-size:25px}.identity h2{font-size:22px;margin:0 0 2px;line-height:1.2}.identity a{color:var(--teal);font-size:13px;text-decoration:none}.profile-meta{font-size:11px;color:var(--muted);margin-top:5px}.diagnosis-stamp{position:relative;width:max-content;max-width:100%;padding:10px 13px;border:3px double var(--red);color:var(--red);font-weight:900;text-align:center;transform:rotate(-4deg);background:#fbfaf5e8;box-shadow:0 1px 0 #b5484315;white-space:nowrap;word-break:keep-all}.stamp-label{display:block;font-size:10px;letter-spacing:.3em}.diagnosis-stamp strong{display:block;font-size:16px;line-height:1.25;letter-spacing:-.02em}.record-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:18px;margin-top:19px}.panel{border:1px solid var(--line);background:#fffefa;border-radius:9px;padding:15px 16px}.panel h3{margin:0 0 13px;font-size:13px;display:flex;align-items:center;gap:8px}.panel h3:before{content:"";width:4px;height:15px;background:var(--teal);border-radius:4px}.hour-chart{height:120px;display:flex;align-items:flex-end;gap:3px;padding:4px 1px 0;border-bottom:1px solid #cfd8d3}.hour-col{height:100%;flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:4px;min-width:0}.hour-bar{width:min(100%,15px);min-height:2px;border-radius:3px 3px 0 0;background:#68aaa1}.hour-bar.night{background:#254d61}.hour-col small{font-size:8px;color:#7b898d}.chart-legend{display:flex;gap:13px;font-size:10px;color:var(--muted);margin-top:8px}.legend-dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:4px;background:#68aaa1}.legend-dot.night{background:#254d61}.stats-row{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:11px}.stat{padding:8px 9px;background:#f1f5f1;border-radius:7px}.stat b{display:block;font-size:17px;color:var(--teal)}.stat span{font-size:10px;color:var(--muted)}.metrics{display:grid;gap:10px}.metric{display:grid;grid-template-columns:118px 1fr 34px;align-items:center;gap:9px;font-size:11px}.metric-name{color:#53646b}.track{height:9px;background:#e8ece7;border-radius:8px;overflow:hidden}.fill{height:100%;border-radius:8px;background:linear-gradient(90deg,#7cb6aa,var(--teal))}.metric-value{text-align:right;color:var(--teal);font-weight:800}.quote-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px}.quote{background:#f5f5ee;border-left:3px solid #d8b66b;border-radius:3px;padding:9px 11px;min-width:0}.quote small{display:block;font-size:10px;color:var(--muted);font-weight:700;margin-bottom:3px}.quote q{font-size:12px;overflow-wrap:anywhere}.keywords{display:flex;flex-wrap:wrap;gap:6px}.chip{font-size:10px;background:var(--teal-light);color:#21615d;border:1px solid #d0e7e1;border-radius:99px;padding:3px 8px}.chip b{margin-left:4px}.commit-summary{display:flex;justify-content:space-between;gap:10px;margin-top:10px;font-size:11px;color:var(--muted)}.prescription{margin-top:18px;background:#eaf3ef;border:1px solid #c7ded5;border-radius:9px;padding:15px 18px}.prescription-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:8px}.prescription h3{font-size:14px;margin:0}.prescription h3 span{font-size:10px;color:var(--muted);font-weight:500;margin-left:5px}#prescriptionTitle{font-size:14px;color:var(--ink);font-weight:700}.rx-list{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;counter-reset:rx;margin:0;padding:0;list-style:none}.rx-list li{counter-increment:rx;position:relative;padding:9px 10px 9px 34px;background:#ffffffa8;border-radius:7px;font-size:11px}.rx-list li:before{content:counter(rx,decimal-leading-zero);position:absolute;left:10px;top:9px;color:var(--teal);font-weight:900;font-size:10px}.record-foot{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:15px;padding-top:12px;border-top:1px dashed #c9d0c9;color:var(--muted);font-size:10px}.copy-btn{background:var(--ink);color:white;padding:8px 12px;font-size:11px}.empty{display:none;text-align:center;padding:30px;color:var(--muted);background:#fffefa;border:1px dashed var(--line);border-radius:9px;margin-top:16px}.empty.show{display:block}.empty strong{display:block;color:var(--ink);font-size:15px;margin-bottom:5px}.fineprint{text-align:center;color:#75828a;font-size:10px;margin:14px 0 0}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+@media(max-width:720px){.page{padding:18px 12px 28px}.masthead{align-items:flex-start;flex-wrap:wrap}.header-tools{flex-direction:row;align-items:center;justify-content:space-between;width:100%;max-width:none}.edition{max-width:none;text-align:left}.input-row{flex-wrap:wrap}.input-wrap{flex-basis:100%}.input-row .btn{flex:1}.record-head{grid-template-columns:1fr;gap:15px}.diagnosis-stamp{justify-self:start;margin-left:8px}.record-grid{grid-template-columns:1fr}.rx-list{grid-template-columns:1fr}.record{padding:25px 16px 16px}.stats-row{gap:5px}.stat{padding:7px}.quote-grid{grid-template-columns:1fr}.record-foot{align-items:flex-start;flex-direction:column}.copy-btn{width:100%}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main class="page">
+  <header class="masthead"><div class="brand"><div><div class="eyebrow" id="brandEyebrow">Developer behavior report</div><h1 id="appTitle">Dev Clinical Chart</h1></div></div><div class="header-tools"><div class="edition" id="edition">GITHUB PUBLIC DATA · 2027 EDITION · No. 001</div><div class="language-switch" role="group" aria-label="Display language"><button id="langEn" class="lang-btn active" type="button" aria-pressed="true">EN</button><button id="langJa" class="lang-btn" type="button" aria-pressed="false">JP</button></div></div></header>
+  <section id="searchPanel" class="search-panel" aria-label="GitHub user lookup"><label id="usernameLabel" for="username">Developer / patient — GitHub username</label><form id="searchForm" class="input-row"><div class="input-wrap"><span aria-hidden="true">@</span><input id="username" name="username" autocomplete="off" spellcheck="false" placeholder="e.g. octocat" aria-describedby="searchHelp"></div><button id="diagnoseBtn" class="btn btn-primary" type="submit">Generate Chart</button><button id="sampleBtn" class="btn btn-secondary" type="button">Try Sample Data</button></form><p id="searchHelp" class="helper">Analyzes a public profile and up to 100 recent public events. No authentication required; up to 5 API requests per chart.</p><div id="status" class="status" role="status" aria-live="polite"></div></section>
+  <div id="empty" class="empty" role="alert"><strong id="emptyTitle">Unable to complete diagnosis</strong><span id="emptyText"></span></div>
+  <article id="record" class="record" aria-label="Developer activity chart" hidden>
+    <header class="record-head"><div><p class="record-title" id="recordTitle">DEVELOPER ACTIVITY RECORD <span aria-hidden="true">/</span> CONFIDENTIAL-ish</p><div class="identity"><img id="avatar" class="avatar" alt="" referrerpolicy="no-referrer"><div><h2 id="displayName"></h2><a id="profileLink" target="_blank" rel="noopener noreferrer"></a><div class="profile-meta" id="profileMeta"></div></div></div></div><div class="diagnosis-stamp"><span id="stampLabel" class="stamp-label">DIAGNOSIS</span><strong id="diagnosisName"></strong></div></header>
+    <div class="record-grid"><section class="panel"><h3 id="activityTitle">Activity Hours (local time)</h3><div id="hourChart" class="hour-chart" role="img" aria-label="Event distribution across 24 hours"></div><div class="chart-legend"><span><i class="legend-dot"></i><span id="dayLegend">Daytime (05–22)</span></span><span><i class="legend-dot night"></i><span id="nightLegend">Night shift (23–04)</span></span></div><div class="stats-row"><div class="stat"><b id="nightRate">0%</b><span id="nightRateLabel">Night Owl Rate</span></div><div class="stat"><b id="weekendRate">0%</b><span id="weekendRateLabel">Weekend Share</span></div><div class="stat"><b id="eventCount">0</b><span id="eventCountLabel">Events Observed</span></div></div></section>
+      <section class="panel"><h3 id="vitalsTitle">Developer Vitals</h3><div id="metrics" class="metrics"></div><div class="commit-summary"><span id="weekdayVerdict"></span><span id="commitStats"></span></div></section>
+      <section class="panel"><h3 id="commitTitle">Commit Habit Analysis</h3><div class="quote-grid"><div class="quote"><small id="shortestLabel">Shortest commit</small><q id="shortest"></q></div><div class="quote"><small id="longestLabel">Longest commit</small><q id="longest"></q></div></div><div class="keywords" id="keywords" style="margin-top:10px"></div><div class="commit-summary"><span id="avgLength"></span><span id="conventionalRate"></span></div></section>
+      <section class="panel"><h3 id="notesTitle">Clinical Notes</h3><p id="finding" style="font-size:12px;margin:0 0 8px"></p><p id="eventBreakdown" class="helper" style="margin:0"></p></section></div>
+    <section class="prescription"><div class="prescription-head"><h3><span id="prescriptionTitle">Prescription for 2027</span><span id="prescriptionNote">Take with a sense of humor.</span></h3></div><ol id="prescriptions" class="rx-list"></ol></section>
+    <footer class="record-foot"><span id="generatedAt"></span><label style="display:flex;align-items:center;gap:6px"><input id="includeTag" type="checkbox"><span id="tagLabel">Include #CopilotFusionSweepstakes</span></label><button id="copyBtn" class="btn copy-btn" type="button">Copy Chart Summary</button></footer>
+  </article>
+  <p class="fineprint" id="fineprint">Entertainment only, based on public data. Not an official GitHub assessment or medical diagnosis. Events are limited to recent public activity.</p>
+</main>
+<script>
+(() => {
+  'use strict';
+  const $ = (selector) => document.querySelector(selector);
+  const form = $('#searchForm');
+  const input = $('#username');
+  const diagnoseBtn = $('#diagnoseBtn');
+  const statusBox = $('#status');
+  const empty = $('#empty');
+  const record = $('#record');
+  const KEYWORDS = ['fix','wip','update','refactor','feat','docs','typo','merge','test'];
+  const CONVENTIONAL = /^(?:feat|fix|docs|style|refactor|test|chore|perf|build|ci|revert)(?:\([^)]+\))?!?:\s/i;
+  const esc = (value) => String(value).replace(/[&<>"']/g, (ch) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+
+  const TEXT = {
+    en: {
+      pageTitle:'Dev Clinical Chart', eyebrow:'Developer behavior report', appTitle:'Dev Clinical Chart', edition:'GITHUB PUBLIC DATA · 2027 EDITION · No. 001', language:'Display language',
+      usernameLabel:'Developer / patient — GitHub username', usernamePlaceholder:'e.g. octocat', generate:'Generate Chart', sample:'Try Sample Data', searchHelp:'Analyzes a public profile and up to 100 recent public events. No authentication required; up to 5 API requests per chart.',
+      errorTitle:'Unable to complete diagnosis', recordLabel:'Developer activity chart', recordTitle:'DEVELOPER ACTIVITY RECORD / CONFIDENTIAL-ish', stampLabel:'DIAGNOSIS', activityTitle:'Activity Hours (local time)', chartAria:'Event distribution across 24 hours', dayLegend:'Daytime (05–22)', nightLegend:'Night shift (23–04)',
+      nightRateLabel:'Night Owl Rate', weekendRateLabel:'Weekend Share', eventCountLabel:'Events Observed', vitalsTitle:'Developer Vitals', nightOwl:'Night owl', meticulous:'Meticulousness', fixPower:'Fix-it power', weekendActive:'Weekend activity', verbosity:'Verbosity',
+      verdictWeekend:'Verdict: Weekend hacker', verdictWeekday:'Verdict: Weekday regular', commitTitle:'Commit Habit Analysis', shortestLabel:'Shortest commit', longestLabel:'Longest commit', noCommit:'No public commit messages', averageLength:'Average {length} characters / commit', conventionalRate:'Conventional Commits: {rate}%', notesTitle:'Clinical Notes',
+      prescriptionTitle:'Prescription for 2027', prescriptionNote:'Take with a sense of humor.', tagLabel:'Include #CopilotFusionSweepstakes', copyButton:'Copy Chart Summary', copySuccess:'Copied!', copyFailure:'Could not copy',
+      fineprint:'Entertainment only, based on public data. Not an official GitHub assessment or medical diagnosis. Events are limited to recent public activity.',
+      profileMeta:'{location}{company}Public repos: {repos} · Followers: {followers}', avatarAlt:'{name} avatar', publicRepos:'Public repos: {count}', followers:'Followers: {count}',
+      commitOne:'{count} commit', commitMany:'{count} commits', noEvents:'No event types available', eventBreakdown:'Observed events: {types}{commitPart}{supplementPart}', eventCommitPart:' · {count} commits', noCommitPart:' · No commit messages', supplementPart:' · History from {success}/{total} repos',
+      generatedAt:'{source} · Generated {date} · Times shown in your local timezone', localTime:'local time', apiSource:'GitHub public API', sampleSource:'Sample data', hourTooltip:'{hour}:00 · {count} event(s)', meterLabel:'{label} score',
+      statusLoading:'Fetching @{username}’s public profile and events…', statusNoMessagesLoading:'No commit messages in PushEvents; checking {countLabel}…', statusCreated:'Chart generated.', statusLimited:'Chart generated. No public commit messages were available, so habit analysis is limited.', statusSample:'Showing sample data. No GitHub API requests were made.',
+      statusFallbackSuccess:'Recovered commit history from {countLabel}{failures}.', statusFallbackFailure:'Chart generated, but no repository commit history could be retrieved{failures}.', failureSuffix:' ({countLabel} could not be fetched)',
+      errorBadUsername:'Enter a valid GitHub username: 1–39 letters, numbers, or hyphens; no leading, trailing, or consecutive hyphens.', errorNotFound:'User not found. Check the spelling of the username.', errorRateLimit:'GitHub API rate limit reached. Wait a while or use “Try Sample Data.”', errorProfile:'Could not fetch the profile (HTTP {status}). Please try again later.', errorEvents:'Could not fetch public events (HTTP {status}).', errorEventsMissing:'Could not retrieve public events for this user.', errorTooFewEvents:'There are too few recent public events to analyze (fewer than 3). Try an account with public activity or use sample data.', errorNetwork:'Could not connect to the GitHub API. Check your network connection or browser access restrictions.', errorRequest:'The request could not be completed. Please try again.',
+      copySummary:'Dev Clinical Chart — @{username}\nDiagnosis: {diagnosis}\n{finding}\nNight owl: {nightRate} · Weekend activity: {weekendRate} · {commitCount}\n{tag}',
+      eventNames:{PushEvent:'Push',PullRequestEvent:'Pull request',IssuesEvent:'Issue',CreateEvent:'Create',WatchEvent:'Star',ForkEvent:'Fork',ReleaseEvent:'Release',IssueCommentEvent:'Issue comment',PullRequestReviewEvent:'PR review',PullRequestReviewCommentEvent:'Review comment',CommitCommentEvent:'Commit comment'},
+      emptyTitle:'Unable to complete diagnosis'
+    },
+    ja: {
+      pageTitle:'開発スタイル＆口癖カルテ', eyebrow:'開発行動レポート', appTitle:'開発スタイル＆口癖カルテ', edition:'GITHUB公開データ · 2027年版 · No. 001', language:'表示言語',
+      usernameLabel:'患者（開発者）のGitHubユーザー名', usernamePlaceholder:'例: octocat', generate:'カルテを作成', sample:'サンプルデータで試す', searchHelp:'公開プロフィールと直近の公開イベント（最大100件）を分析します。認証不要・APIリクエストは診断ごとに最大5回程度です。',
+      errorTitle:'診断を完了できませんでした', recordLabel:'開発スタイルカルテ', recordTitle:'開発行動観察記録 / CONFIDENTIAL-ish', stampLabel:'診断', activityTitle:'活動時間帯（ローカル時刻）', chartAria:'24時間のイベント分布', dayLegend:'日中（05–22時）', nightLegend:'深夜（23–04時）',
+      nightRateLabel:'深夜稼働率', weekendRateLabel:'土日イベント比', eventCountLabel:'観察イベント数', vitalsTitle:'開発パラメータ', nightOwl:'夜型度', meticulous:'几帳面度', fixPower:'修正力', weekendActive:'週末アクティブ度', verbosity:'多弁度',
+      verdictWeekend:'判定：週末ハッカー型', verdictWeekday:'判定：平日ペース型', commitTitle:'コミット口癖の検査', shortestLabel:'最短メッセージ', longestLabel:'最長メッセージ', noCommit:'公開コミットメッセージなし', averageLength:'平均 {length}文字 / 件', conventionalRate:'Conventional Commits形式: {rate}%', notesTitle:'所見メモ',
+      prescriptionTitle:'2027年に向けた開発処方箋', prescriptionNote:'用法：笑ってから実装', tagLabel:'#CopilotFusionSweepstakes を付ける', copyButton:'診断要約をコピー', copySuccess:'コピーしました ✓', copyFailure:'コピーできませんでした',
+      fineprint:'公開情報を使った娯楽目的の分析です。GitHub公式の評価・医療診断ではありません。イベントは直近の公開分に限られます。',
+      profileMeta:'{location}{company}公開リポジトリ {repos}件 · フォロワー {followers}人', avatarAlt:'{name}のアバター', publicRepos:'公開リポジトリ {count}件', followers:'フォロワー {count}人',
+      commitOne:'{count}件', commitMany:'{count}件', noEvents:'該当イベントなし', eventBreakdown:'イベント内訳：{types}{commitPart}{supplementPart}', eventCommitPart:' · コミット {count}件', noCommitPart:' · コミットメッセージなし', supplementPart:' · 履歴補完 {success}/{total} リポジトリ',
+      generatedAt:'{source} · 診断日時 {date} · ローカル時刻で集計', localTime:'ローカル時刻', apiSource:'GitHub公開API', sampleSource:'サンプルデータ', hourTooltip:'{hour}時: {count}件', meterLabel:'{label}',
+      statusLoading:'@{username} の公開プロフィールとイベントを取得しています…', statusNoMessagesLoading:'PushEventにコミットメッセージがないため、{count}件の公開リポジトリから履歴を補完しています…', statusCreated:'診断カルテを作成しました。', statusLimited:'診断カルテを作成しました。公開コミットがないため、口癖分析は限定的です。', statusSample:'サンプルデータを表示中です。実際のGitHub APIは呼び出していません。',
+      statusFallbackSuccess:'{count}件のリポジトリからコミット履歴を補完しました{failures}。', statusFallbackFailure:'カルテを作成しましたが、補完対象リポジトリからコミット履歴を取得できませんでした{failures}。', failureSuffix:'（{count}件のリポジトリは取得できませんでした）',
+      errorBadUsername:'GitHubユーザー名は英数字とハイフンで1〜39文字で入力してください（先頭・末尾・連続したハイフンは使えません）。', errorNotFound:'ユーザーが見つかりません。ユーザー名のスペルをご確認ください。', errorRateLimit:'GitHub APIのレート制限に達しました。しばらく待つか、「サンプルデータで試す」をご利用ください。', errorProfile:'プロフィールの取得に失敗しました（HTTP {status}）。時間をおいて再度お試しください。', errorEvents:'公開イベントの取得に失敗しました（HTTP {status}）。', errorEventsMissing:'公開イベントを取得できませんでした。', errorTooFewEvents:'直近の公開イベントが少なすぎて傾向を分析できません（3件未満）。公開イベントのあるユーザーか、サンプルデータでお試しください。', errorNetwork:'GitHub APIに接続できませんでした。ネットワーク接続やブラウザの接続制限をご確認ください。', errorRequest:'リクエストを完了できませんでした。もう一度お試しください。',
+      copySummary:'開発スタイルカルテ｜@{username}\n診断：{diagnosis}\n{finding}\n夜型度 {nightRate} ・週末アクティブ度 {weekendRate} ・{commitCount}\n{tag}',
+      eventNames:{PushEvent:'Push',PullRequestEvent:'Pull Request',IssuesEvent:'Issue',CreateEvent:'Create',WatchEvent:'Watch',ForkEvent:'Fork',ReleaseEvent:'Release',IssueCommentEvent:'Issue comment',PullRequestReviewEvent:'Pull Request review',PullRequestReviewCommentEvent:'Review comment',CommitCommentEvent:'Commit comment'},
+      emptyTitle:'診断できませんでした'
+    }
+  };
+  const DIAGNOSIS_COPY = {
+    en:{
+      silent:{name:'Silent Pusher',finding:'Push events showed up, but no public commit messages made it into the feed. Either delightfully quiet—or leaving future-you a mystery novel.',rx:['Add one line to the PR about what changed and why. Future-you has a terrible memory and no on-call budget.','Name the change, even when it is tiny. Archaeologists already have enough mysteries.','Once a week, read the test output before declaring “probably fine.”']},
+      conventional:{name:'Conventional Perfectionist',finding:'{pct}% of your commits use Conventional Commits. You are leaving a tidy trail for the developers who come after you.',rx:['Keep scopes useful, not decorative. Parentheses are not a nesting-doll collection.','Let a fix be a fix; save the exclamation mark for genuinely breaking changes.','Automate release notes in 2027 and free your inner librarian from copy-paste duty.']},
+      midnight:{name:'Midnight Hotfix Surgeon',finding:'{pct}% of observed activity lands in the night shift, and fix-flavored commits are in the mix. The quiet hours are your operating theater.',rx:['After 11 p.m., write the reproduction test first. Let morning-you perform the surgery.','Before the hotfix, drink a glass of water. It is the cheapest monitoring system you have.','Mute notifications once a week and spend that time preventing the next “quick fix.”']},
+      weekend:{name:'Weekend Lab Rat',finding:'{pct}% of events happen on Saturday or Sunday. Curiosity seems to have a stronger calendar invite than deadlines do.',rx:['Put an expiry date on experiment branches. Do not let Sunday’s invention become Monday’s fossil.','On Sunday night, leave a note instead of one more merge. Monday-you accepts thoughtful handoffs.','Schedule a small weekday experiment window in 2027; give your weekend a chance to be a weekend.']},
+      minimalist:{name:'Commit-Message Minimalist',finding:'Your commit messages average {length} characters: crisp and to the point. Add a hint of “why” so future-you does not have to guess.',rx:['Add one “why” after the “what.” A few extra characters can save an hour of archaeology.','If WIP starts multiplying, finish one small thing before closing the laptop.','Keep changes small and reviewable; minimal messages work best with maximal context nearby.']},
+      verbose:{name:'Commit Log Novelist',finding:'At {length} characters per commit on average, you leave unusually rich context. Your log may be the team’s most reliable documentation.',rx:['Put the plot in the body and keep the subject line snappy. Even commit logs deserve an opening line.','Try a three-act structure: context, change, verification. Your readers will find the ending.','In 2027, use a template to keep the detail and lose the repetitive typing.']},
+      steady:{name:'Steady Patch Gardener',finding:'Your hours, weekends, and commit style look nicely balanced. Less dramatic heroics, more steady cultivation—that is how healthy code grows.',rx:['Protect a focus block on your calendar before notifications turn it into confetti.','Make refactoring a small regular chore, not an annual archaeological expedition.','In 2027, let tests and docs grow alongside every change.']}
+    },
+    ja:{
+      silent:{name:'無言のサイレントプッシャー',finding:'Pushイベントは観察できましたが、公開イベントからコミットメッセージを取得できませんでした。静かなのか、別の場所で饒舌なのかは追加検査が必要です。',rx:['PR本文に「何を・なぜ」を一行だけ残す。未来の自分は記憶力に保険をかけられません。','小さな変更にも名前をつける。無言のコミットは考古学の難易度を上げます。','週に一度、テスト結果を見てから「たぶん大丈夫」を卒業する。']},
+      conventional:{name:'几帳面なConventional設計士',finding:'コミットの{pct}%がConventional Commits形式。履歴を未来の開発者に読ませる配慮が見えます。',rx:['type(scope): のscopeを増やしすぎない。括弧の入れ子はコミットログの迷路になります。','たまにはfixをfix!にせず、落ち着いて原因を書き残す。','2027年はリリースノートも自動生成して、几帳面さを人力から解放する。']},
+      midnight:{name:'深夜の突貫fix職人',finding:'活動の{pct}%が深夜帯。fix系ワードも目立ち、夜の静けさと緊急対応力を味方につけています。',rx:['23時以降に見つけたバグは、まず再現テストに書いて朝の自分へ引き継ぐ。','ホットフィックスの前に水を一杯。水分補給は最も安い監視ツールです。','週一回は通知を切り、fixではなく予防の時間を確保する。']},
+      weekend:{name:'週末集中の実験家',finding:'イベントの{pct}%が土日。締切より好奇心に反応する、週末ラボ型です。',rx:['実験ブランチに期限を設定。週末の発明を月曜の化石にしない。','日曜夜はマージよりメモ。月曜の自分に引き継ぎ書を渡す。','2027年は平日に小さな実験枠を作り、週末を堂々と空ける。']},
+      minimalist:{name:'短文即断のミニマル職人',finding:'平均{length}文字の切れ味あるメッセージ。簡潔さは武器ですが、理由が省略されると未来の自分が困るかも。',rx:['「何を」だけでなく「なぜ」も一言添える。文字数は少し増えても調査時間は減る。','WIPを積み上げる日は、最後にひとつだけ完了させて気持ちよく閉じる。','短いコミットを活かし、変更を小さく分けてレビューしやすくする。']},
+      verbose:{name:'長文で語るログの文豪',finding:'平均{length}文字の説明力。コミットログに文脈を残す、チーム思いの記録派です。',rx:['長文は本文へ、件名は50文字前後で要点を先出し。ログにも見出しを。','背景・変更・検証の三段構成にすると、未来の読者が迷子になりません。','2027年はテンプレートで説明を整え、毎回の作文コストを削減する。']},
+      steady:{name:'堅実ペースの積み上げ型',finding:'時間帯・曜日・メッセージのバランスが良好。派手な一撃より、継続的な改善でコードを育てるタイプです。',rx:['集中時間をカレンダーに確保し、通知に細切れにされるのを防ぐ。','小さなリファクタを定期便に。大掃除を年末イベントにしない。','2027年はテストとドキュメントも変更と一緒に育てる。']}
+    }
+  };
+  let language = 'en';
+  let statusState = null;
+  let errorState = null;
+  let lastResult = null;
+  let copyState = 'idle';
+  function interpolate(text, vars = {}) {
+    return String(text).replace(/\{(\w+)\}/g, (_, name) => vars[name] ?? '');
+  }
+  function t(key, vars = {}) {
+    const text = TEXT[language][key] ?? TEXT.en[key] ?? key;
+    return interpolate(text,vars);
+  }
+  function setStatus(key, kind, vars = {}) {
+    statusState = {key, kind, vars};
+    statusBox.textContent = t(key, vars);
+    statusBox.className = `status show ${kind || 'info'}`;
+  }
+  function clearMessages() {
+    statusState = null;
+    errorState = null;
+    lastResult = null;
+    statusBox.className = 'status';
+    empty.classList.remove('show');
+    record.hidden = true;
+  }
+  function showError(messageKey, vars = {}) {
+    errorState = {messageKey, vars};
+    lastResult = null;
+    statusState = null;
+    statusBox.className = 'status';
+    record.hidden = true;
+    $('#emptyTitle').textContent = t('errorTitle');
+    $('#emptyText').textContent = t(messageKey, vars);
+    empty.classList.add('show');
+  }
+  function appError(key, vars = {}) {
+    const error = new Error(key);
+    error.key = key;
+    error.vars = vars;
+    return error;
+  }
+  function applyLanguage() {
+    document.documentElement.lang = language;
+    document.title = t('pageTitle');
+    const textMap = {
+      '#brandEyebrow':'eyebrow','#appTitle':'appTitle','#edition':'edition','#recordTitle':'recordTitle','#usernameLabel':'usernameLabel','#diagnoseBtn':'generate','#sampleBtn':'sample','#searchHelp':'searchHelp',
+      '#stampLabel':'stampLabel','#activityTitle':'activityTitle','#dayLegend':'dayLegend','#nightLegend':'nightLegend','#nightRateLabel':'nightRateLabel','#weekendRateLabel':'weekendRateLabel','#eventCountLabel':'eventCountLabel',
+      '#vitalsTitle':'vitalsTitle','#commitTitle':'commitTitle','#shortestLabel':'shortestLabel','#longestLabel':'longestLabel','#notesTitle':'notesTitle','#prescriptionTitle':'prescriptionTitle','#prescriptionNote':'prescriptionNote','#tagLabel':'tagLabel','#fineprint':'fineprint'
+    };
+    for (const [selector,key] of Object.entries(textMap)) $(selector).textContent = t(key);
+    $('#emptyTitle').textContent = t('errorTitle');
+    $('#username').placeholder = t('usernamePlaceholder');
+    $('#searchPanel').setAttribute('aria-label', t('usernameLabel'));
+    $('#record').setAttribute('aria-label', t('recordLabel'));
+    $('#hourChart').setAttribute('aria-label', t('chartAria'));
+    $('.language-switch').setAttribute('aria-label', t('language'));
+    $('#langEn').className = `lang-btn${language === 'en' ? ' active' : ''}`;
+    $('#langJa').className = `lang-btn${language === 'ja' ? ' active' : ''}`;
+    $('#langEn').setAttribute('aria-pressed', String(language === 'en'));
+    $('#langJa').setAttribute('aria-pressed', String(language === 'ja'));
+    $('#copyBtn').textContent = t(copyState === 'success' ? 'copySuccess' : copyState === 'failure' ? 'copyFailure' : 'copyButton');
+    if (errorState) {
+      $('#emptyTitle').textContent = t('errorTitle');
+      $('#emptyText').textContent = t(errorState.messageKey, errorState.vars);
+    }
+    if (lastResult) render(lastResult.events, lastResult.profile, lastResult.source, lastResult.messages, lastResult.supplement);
+    else if (statusState) setStatus(statusState.key, statusState.kind, statusState.vars);
+  }
+  function localParts(date) {
+    return {hour: date.getHours(), day: date.getDay()};
+  }
+  function collectCommits(events) {
+    const messages = [];
+    for (const event of events) {
+      const commits = event && event.type === 'PushEvent' && event.payload && Array.isArray(event.payload.commits) ? event.payload.commits : [];
+      for (const commit of commits) if (commit && typeof commit.message === 'string' && commit.message.trim()) messages.push(commit.message.trim());
+    }
+    return messages;
+  }
+  function getFallbackRepos(events) {
+    const frequencies = new Map();
+    for (const event of events) {
+      if (!event || event.type !== 'PushEvent' || !event.repo || typeof event.repo.name !== 'string') continue;
+      const repoName = event.repo.name.trim();
+      if (repoName.split('/').length !== 2 || repoName.split('/').some((part) => !part)) continue;
+      const key = repoName.toLowerCase();
+      const entry = frequencies.get(key) || {name:repoName, count:0};
+      entry.count += 1;
+      frequencies.set(key, entry);
+    }
+    return [...frequencies.values()].sort((a,b) => b.count - a.count || a.name.localeCompare(b.name)).slice(0,3).map((entry) => entry.name);
+  }
+  async function fetchRepoCommitMessages(repoNames, username, headers) {
+    const settled = await Promise.allSettled(repoNames.map(async (repoName) => {
+      const repoPath = repoName.split('/').map(encodeURIComponent).join('/');
+      const url = `https://api.github.com/repos/${repoPath}/commits?author=${encodeURIComponent(username)}&per_page=30`;
+      const response = await fetch(url, {headers});
+      if (!response.ok) return {ok:false, messages:[]};
+      const commits = await response.json();
+      const messages = Array.isArray(commits) ? commits.map((item) => item && item.commit && item.commit.message).filter((message) => typeof message === 'string' && message.trim()).map((message) => message.trim()) : [];
+      return {ok:true, messages};
+    }));
+    const messages = [];
+    let successfulRepos = 0;
+    let failedRepos = 0;
+    for (const result of settled) {
+      if (result.status === 'fulfilled' && result.value.ok) {
+        successfulRepos += 1;
+        messages.push(...result.value.messages);
+      } else {
+        failedRepos += 1;
+      }
+    }
+    return {messages, successfulRepos, failedRepos, totalRepos:repoNames.length};
+  }
+  function scoreData(events, messages) {
+    const hours = Array(24).fill(0);
+    let weekend = 0;
+    let night = 0;
+    let validDates = 0;
+    for (const event of events) {
+      const date = new Date(event.created_at);
+      if (Number.isNaN(date.getTime())) continue;
+      const {hour, day} = localParts(date);
+      hours[hour] += 1;
+      validDates += 1;
+      if (day === 0 || day === 6) weekend += 1;
+      if (hour >= 23 || hour <= 4) night += 1;
+    }
+    const nightPct = validDates ? night / validDates * 100 : 0;
+    const weekendPct = validDates ? weekend / validDates * 100 : 0;
+    const avgLength = messages.length ? messages.reduce((sum, message) => sum + [...message].length, 0) / messages.length : 0;
+    const conventionalCount = messages.filter((message) => CONVENTIONAL.test(message)).length;
+    const conventionalPct = messages.length ? conventionalCount / messages.length * 100 : 0;
+    const lowerMessages = messages.map((message) => message.toLowerCase());
+    const keywordCounts = Object.fromEntries(KEYWORDS.map((word) => [word, lowerMessages.reduce((count, message) => count + (message.match(new RegExp(`\\b${word}\\b`, 'g')) || []).length, 0)]));
+    const totalKeywords = Object.values(keywordCounts).reduce((sum, count) => sum + count, 0);
+    const fixShare = messages.length ? (keywordCounts.fix + keywordCounts.typo + keywordCounts.wip) / messages.length : 0;
+    const metrics = [
+      ['nightOwl', Math.round(Math.min(100, nightPct * 2))],
+      ['meticulous', Math.round(Math.min(100, conventionalPct * .8 + (avgLength >= 18 && avgLength <= 65 ? 20 : 0)))],
+      ['fixPower', Math.round(Math.min(100, fixShare * 35))],
+      ['weekendActive', Math.round(Math.min(100, weekendPct * 1.7))],
+      ['verbosity', Math.round(Math.min(100, avgLength / 1.2))]
+    ];
+    const type = chooseDiagnosis({nightPct, weekendPct, conventionalPct, avgLength, messages, fixShare});
+    return {hours, nightPct, weekendPct, validDates, avgLength, conventionalPct, keywordCounts, totalKeywords, metrics, type};
+  }
+  function chooseDiagnosis(data) {
+    if (!data.messages.length) return 'silent';
+    if (data.conventionalPct >= 55) return 'conventional';
+    if (data.nightPct >= 32 && data.fixShare >= .35) return 'midnight';
+    if (data.weekendPct >= 52) return 'weekend';
+    if (data.avgLength <= 20) return 'minimalist';
+    if (data.avgLength >= 75) return 'verbose';
+    return 'steady';
+  }
+  function renderHourChart(hours) {
+    const max = Math.max(1, ...hours);
+    $('#hourChart').innerHTML = hours.map((count, hour) => {
+      const height = count ? Math.max(5, count / max * 90) : 2;
+      const isNight = hour >= 23 || hour <= 4;
+      return `<div class="hour-col" title="${esc(t('hourTooltip',{hour,count}))}"><div class="hour-bar${isNight ? ' night' : ''}" style="height:${height}%"></div><small>${hour % 3 === 0 ? String(hour).padStart(2,'0') : ''}</small></div>`;
+    }).join('');
+  }
+  function render(events, profile, source, commitOverride = null, supplement = null) {
+    const commits = commitOverride ?? collectCommits(events);
+    const data = scoreData(events, commits);
+    const diagnosis = DIAGNOSIS_COPY[language][data.type];
+    const name = profile.name || profile.login || (language === 'en' ? 'GitHub user' : 'GitHubユーザー');
+    lastResult = {events, profile, source, messages:commits, supplement};
+    errorState = null;
+    $('#displayName').textContent = name;
+    $('#profileLink').textContent = `@${profile.login || 'unknown'}`;
+    $('#profileLink').href = profile.html_url || `https://github.com/${encodeURIComponent(profile.login || '')}`;
+    const location = profile.location ? `${profile.location} · ` : '';
+    const company = profile.company ? `${profile.company} · ` : '';
+    $('#profileMeta').textContent = t('profileMeta',{location,company,repos:profile.public_repos ?? '—',followers:profile.followers ?? '—'});
+    const avatar = $('#avatar');
+    avatar.src = profile.avatar_url || '';
+    avatar.alt = t('avatarAlt',{name});
+    avatar.onerror = () => { avatar.removeAttribute('src'); avatar.classList.add('avatar-fallback'); avatar.alt = t('avatarAlt',{name}); avatar.src = 'data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"%3E%3Ccircle cx="32" cy="32" r="30" fill="%23e2f1ee"/%3E%3Ctext x="32" y="43" text-anchor="middle" font-size="34" fill="%23137b78"%3E%40%3C/text%3E%3C/svg%3E'; };
+    $('#diagnosisName').textContent = diagnosis.name;
+    renderHourChart(data.hours);
+    $('#nightRate').textContent = `${Math.round(data.nightPct)}%`;
+    $('#weekendRate').textContent = `${Math.round(data.weekendPct)}%`;
+    $('#eventCount').textContent = data.validDates.toLocaleString(language === 'ja' ? 'ja-JP' : 'en-US');
+    $('#metrics').innerHTML = data.metrics.map(([label, value]) => `<div class="metric"><span class="metric-name">${esc(t(label))}</span><div class="track" role="meter" aria-label="${esc(t('meterLabel',{label:t(label)}))}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${value}"><div class="fill" style="width:${value}%"></div></div><span class="metric-value">${value}</span></div>`).join('');
+    $('#weekdayVerdict').textContent = t(data.weekendPct >= 50 ? 'verdictWeekend' : 'verdictWeekday');
+    const commitCount = t(commits.length === 1 ? 'commitOne' : 'commitMany',{count:commits.length});
+    $('#commitStats').textContent = commitCount;
+    $('#shortest').textContent = commits.length ? commits.reduce((a,b) => [...a].length <= [...b].length ? a : b) : t('noCommit');
+    $('#longest').textContent = commits.length ? commits.reduce((a,b) => [...a].length >= [...b].length ? a : b) : t('noCommit');
+    $('#keywords').innerHTML = KEYWORDS.map((word) => `<span class="chip">${word}<b>${data.keywordCounts[word]}</b></span>`).join('');
+    $('#avgLength').textContent = t('averageLength',{length:Math.round(data.avgLength)});
+    $('#conventionalRate').textContent = t('conventionalRate',{rate:Math.round(data.conventionalPct)});
+    const diagnosisVars = {pct:Math.round(data.type === 'conventional' ? data.conventionalPct : data.type === 'weekend' ? data.weekendPct : data.nightPct),length:Math.round(data.avgLength)};
+    $('#finding').textContent = interpolate(diagnosis.finding,diagnosisVars);
+    const counts = {};
+    for (const event of events) if (event && typeof event.type === 'string') counts[event.type] = (counts[event.type] || 0) + 1;
+    const typeSummary = Object.entries(counts).sort((a,b) => b[1]-a[1]).slice(0,4).map(([type,count]) => `${TEXT[language].eventNames[type] || type.replace(/Event$/,'')} ${count}`).join(' · ');
+    const commitPart = commits.length ? t('eventCommitPart',{count:commits.length}) : t('noCommitPart');
+    const supplementPart = supplement ? t('supplementPart',{success:supplement.successfulRepos,total:supplement.totalRepos}) : '';
+    $('#eventBreakdown').textContent = t('eventBreakdown',{types:typeSummary || t('noEvents'),commitPart,supplementPart});
+    $('#prescriptions').innerHTML = diagnosis.rx.map((tip) => `<li>${esc(tip)}</li>`).join('');
+    const date = new Intl.DateTimeFormat(language === 'ja' ? 'ja-JP' : 'en-US',{dateStyle:'medium',timeStyle:'short'}).format(new Date());
+    $('#generatedAt').textContent = t('generatedAt',{source:t(source === 'sample' ? 'sampleSource' : 'apiSource'),date});
+    record.hidden = false;
+    empty.classList.remove('show');
+    if (source === 'sample') {
+      setStatus('statusSample','info');
+    } else if (supplement) {
+      const successLabel = `${supplement.successfulRepos} ${supplement.successfulRepos === 1 ? 'repository' : 'repositories'}`;
+      const failureCount = language === 'ja' ? `${supplement.failedRepos}件` : `${supplement.failedRepos} ${supplement.failedRepos === 1 ? 'repository' : 'repositories'}`;
+      const failures = supplement.failedRepos ? t('failureSuffix',{count:supplement.failedRepos,countLabel:failureCount}) : '';
+      setStatus(commits.length ? 'statusFallbackSuccess' : 'statusFallbackFailure','info',{count:supplement.successfulRepos,countLabel:successLabel,failures});
+    } else {
+      setStatus(commits.length ? 'statusCreated' : 'statusLimited','info');
+    }
+  }
+  async function diagnose(username) {
+    clearMessages();
+    diagnoseBtn.disabled = true;
+    $('#sampleBtn').disabled = true;
+    setStatus('statusLoading','loading',{username});
+    try {
+      const headers = {Accept:'application/vnd.github+json', 'X-GitHub-Api-Version':'2022-11-28'};
+      const [profileResponse, eventsResponse] = await Promise.all([
+        fetch(`https://api.github.com/users/${encodeURIComponent(username)}`, {headers}),
+        fetch(`https://api.github.com/users/${encodeURIComponent(username)}/events/public?per_page=100`, {headers})
+      ]);
+      if (profileResponse.status === 404) throw appError('errorNotFound');
+      if (profileResponse.status === 403 || eventsResponse.status === 403) throw appError('errorRateLimit');
+      if (!profileResponse.ok) throw appError('errorProfile',{status:profileResponse.status});
+      if (!eventsResponse.ok) throw appError(eventsResponse.status === 404 ? 'errorEventsMissing' : 'errorEvents',{status:eventsResponse.status});
+      const [profile, events] = await Promise.all([profileResponse.json(), eventsResponse.json()]);
+      if (!Array.isArray(events) || events.length < 3) throw appError('errorTooFewEvents');
+      let commitMessages = collectCommits(events);
+      let supplement = null;
+      if (!commitMessages.length) {
+        const repos = getFallbackRepos(events);
+        if (repos.length) {
+          setStatus('statusNoMessagesLoading','loading',{count:repos.length,countLabel:`${repos.length} ${repos.length === 1 ? 'public repository' : 'public repositories'}`});
+          supplement = await fetchRepoCommitMessages(repos, username, headers);
+          commitMessages = supplement.messages;
+        }
+      }
+      render(events, profile, 'apiSource', commitMessages, supplement);
+    } catch (error) {
+      const messageKey = error instanceof TypeError ? 'errorNetwork' : error.key || 'errorRequest';
+      showError(messageKey,error.vars || {});
+    } finally {
+      diagnoseBtn.disabled = false;
+      $('#sampleBtn').disabled = false;
+    }
+  }
+  function sampleData() {
+    const profile = {login:'octocat',name:'The Octocat',avatar_url:'data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%2064%2064%22%3E%3Ccircle%20cx=%2232%22%20cy=%2232%22%20r=%2230%22%20fill=%22%23e2f1ee%22/%3E%3Ctext%20x=%2232%22%20y=%2243%22%20text-anchor=%22middle%22%20font-size=%2234%22%20fill=%22%23137b78%22%3E%40%3C/text%3E%3C/svg%3E',html_url:'https://github.com/octocat',location:'San Francisco',company:'GitHub',public_repos:8,followers:1200};
+    const now = new Date();
+    const entries = [
+      ['PushEvent',-1,23,['fix: prevent null response','wip: retry handling']],['PullRequestEvent',-1,23,[]],['PushEvent',-2,1,['fix: handle empty token','test(auth): cover expired session']],['IssuesEvent',-2,0,[]],['PushEvent',-3,2,['feat: add cache warmup']],['CreateEvent',-3,21,[]],['PushEvent',-4,23,['fix: typo in error message','docs: update setup notes']],['PullRequestEvent',-5,12,[]],['PushEvent',-6,10,['refactor(api): extract response parser','test: add parser cases']],['IssuesEvent',-7,14,[]],['PushEvent',-8,11,['update dependencies']],['PullRequestEvent',-9,15,[]],['PushEvent',-10,16,['feat: add search filters','fix: handle blank query']],['CreateEvent',-11,19,[]],['PushEvent',-12,0,['wip: prototype dashboard']],['PushEvent',-13,13,['docs: explain local development workflow and list the common troubleshooting steps for new contributors']]
+    ];
+    const events = entries.map(([type, daysAgo, hour, messages], index) => {
+      const date = new Date(now);
+      date.setDate(date.getDate() + daysAgo);
+      date.setHours(hour, (index * 11) % 60, 0, 0);
+      const payload = type === 'PushEvent' ? {commits:messages.map((message, i) => ({sha:`demo${index}${i}`,message}))} : {};
+      return {type,created_at:date.toISOString(),payload};
+    });
+    render(events, profile, 'sample');
+    setStatus('statusSample','info');
+  }
+  form.addEventListener('submit', (event) => {
+    event.preventDefault();
+    const username = input.value.trim().replace(/^@/, '');
+    if (!/^[a-zA-Z0-9-]{1,39}$/.test(username) || username.startsWith('-') || username.endsWith('-') || username.includes('--')) {
+      showError('errorBadUsername');
+      return;
+    }
+    diagnose(username);
+  });
+  $('#sampleBtn').addEventListener('click', () => { clearMessages(); sampleData(); });
+  $('#langEn').addEventListener('click', () => { if (language !== 'en') { language = 'en'; applyLanguage(); } });
+  $('#langJa').addEventListener('click', () => { if (language !== 'ja') { language = 'ja'; applyLanguage(); } });
+  $('#copyBtn').addEventListener('click', async () => {
+    const withTag = $('#includeTag').checked;
+    const commitCount = $('#commitStats').textContent;
+    const summary = t('copySummary',{
+      username:$('#profileLink').textContent.slice(1),
+      diagnosis:$('#diagnosisName').textContent,
+      finding:$('#finding').textContent,
+      nightRate:$('#nightRate').textContent,
+      weekendRate:$('#weekendRate').textContent,
+      commitCount,
+      tag:withTag ? '#CopilotFusionSweepstakes' : ''
+    }).trim();
+    try {
+      await navigator.clipboard.writeText(summary);
+      copyState = 'success';
+      $('#copyBtn').textContent = t('copySuccess');
+    } catch (_) {
+      const area = document.createElement('textarea');
+      area.value = summary; area.style.position = 'fixed'; area.style.opacity = '0';
+      document.body.appendChild(area); area.select();
+      const copied = document.execCommand('copy'); area.remove();
+      copyState = copied ? 'success' : 'failure';
+      $('#copyBtn').textContent = t(copied ? 'copySuccess' : 'copyFailure');
+    }
+    window.setTimeout(() => {
+      copyState = 'idle';
+      $('#copyBtn').textContent = t('copyButton');
+    }, 2200);
+  });
+  applyLanguage();
+})();
+</script>
+</body>
+</html>
